@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>丁旭 | AI 应用开发技术作品集</title>
+    <meta
+      name="description"
+      content="丁旭的 AI 应用开发技术作品集：盾构隧道数字孪生与 AI 监测分析系统，展示 Vue3/Cesium/FastAPI/Agent/SSE/AI Coding 实践。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">DX</span>
+        <span>
+          <strong>丁旭</strong>
+          <small>AI 应用开发 / 前端全栈 / 工程可视化</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="作品集导航">
+        <a href="#architecture">技术架构</a>
+        <a href="#frontend">前端可视化</a>
+        <a href="#backend">后端链路</a>
+        <a href="#ai-agent">AI Agent</a>
+        <a href="#coding">AI Coding</a>
+      </nav>
+      <a class="contact-link" href="mailto:ding.xu@zju.edu.cn">联系我</a>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">Technical Case Study / 脱敏展示</p>
+          <h1>盾构隧道数字孪生与 AI 监测分析系统</h1>
+          <p class="hero-lead">
+            基于 Vue3、Cesium、Three.js、FastAPI、PostgreSQL 与 DeepSeek API 构建的 AI 应用开发项目，
+            覆盖三维工程可视化、时序数据回放、传感器监测、环片运维、SSE 流式分析和 Agent 工具调用。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button video-link" href="https://fcngtbi6mzz1.feishu.cn/minutes/obcngq348lb3w1v1lawxwta3?from=from_copylink" target="_blank" rel="noopener noreferrer">观看脱敏演示视频</a>
+            <a class="secondary-button" href="#architecture">查看技术架构</a>
+          </div>
+          <p class="data-note">
+            说明：页面截图和视频均使用脱敏历史样例数据及模拟展示数据，不包含敏感原始数据、内部资料、密钥或未公开算法细节。
+          </p>
+        </div>
+        <div class="hero-visual image-frame" data-placeholder="系统主界面">
+          <img src="./assets/hero-main-scene.png" alt="盾构隧道数字孪生系统主界面" />
+        </div>
+      </section>
+
+      <section class="metric-strip section-shell" aria-label="项目技术规模">
+        <article>
+          <strong>Vue3</strong>
+          <span>20+ 组件开发</span>
+        </article>
+        <article>
+          <strong>Cesium</strong>
+          <span>三维 GIS 场景</span>
+        </article>
+        <article>
+          <strong>FastAPI</strong>
+          <span>REST + SSE 接口</span>
+        </article>
+        <article>
+          <strong>Agent</strong>
+          <span>Function Calling 工具调用</span>
+        </article>
+        <article>
+          <strong>AI Coding</strong>
+          <span>Claude Code / Codex 实践</span>
+        </article>
+      </section>
+
+      <section class="section-shell architecture-section" id="architecture">
+        <div class="section-heading">
+          <p class="eyebrow">Architecture</p>
+          <h2>技术架构与数据链路</h2>
+          <p>
+            系统按“多源工程数据处理 - 后端服务封装 - 前端三维可视化 - AI 辅助分析输出”组织，
+            重点解决复杂空间对象、时序数据、监测数据和 AI 解释结果在同一界面中的协同展示。
+          </p>
+        </div>
+        <div class="arch-grid">
+          <article class="arch-card">
+            <span>01</span>
+            <h3>前端展示层</h3>
+            <p>Vue3 组件化页面承载 Cesium 主场景、Three.js 局部模型、ECharts 图表、时序播放器和 AI 分析侧栏。</p>
+          </article>
+          <article class="arch-card">
+            <span>02</span>
+            <h3>接口服务层</h3>
+            <p>FastAPI 提供盾构、环片、监测点、传感器、地铁线路等接口，并通过 SSE 推送 AI 分析过程。</p>
+          </article>
+          <article class="arch-card">
+            <span>03</span>
+            <h3>数据处理层</h3>
+            <p>Python 脚本处理 CSV、GeoJSON、GLB、传感器预处理数据，PostgreSQL 存储盾构与监测业务数据。</p>
+          </article>
+          <article class="arch-card">
+            <span>04</span>
+            <h3>AI 分析层</h3>
+            <p>DeepSeek API / OpenAI SDK 兼容调用，结合本地结构计算、阈值判断、工具调用和报告生成。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell module-section" id="frontend">
+        <div class="section-heading">
+          <p class="eyebrow">Frontend Visualization</p>
+          <h2>前端三维可视化与交互实现</h2>
+          <p>
+            前端重点不是普通表单页面，而是多源空间对象、时序状态、传感器曲线和局部三维动画的协同展示。
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="image-frame" data-placeholder="三维主场景">
+              <img src="./assets/metro-network.png" alt="三维地铁线路与站点展示" />
+            </div>
+            <h3>Cesium 三维 GIS 主场景</h3>
+            <p>展示地铁线路、站点、盾构区间、监测点和地下空间对象，支持图层控制和空间对象关联查看。</p>
+          </article>
+          <article class="feature-card">
+            <div class="image-frame" data-placeholder="盾构监控面板">
+              <img src="./assets/tbm-monitor-ai.png" alt="盾构监控与 AI 分析侧栏" />
+            </div>
+            <h3>盾构监控与 AI 分析侧栏</h3>
+            <p>将推进状态、结构化指标、阈值状态和解释文本放在同一界面，便于前端展示分析过程和结果。</p>
+          </article>
+          <article class="feature-card">
+            <div class="image-frame" data-placeholder="掘进状态模拟">
+              <img src="./assets/tbm-digging-simulation.png" alt="盾构掘进状态模拟" />
+            </div>
+            <h3>Three.js 局部掘进场景</h3>
+            <p>表达盾构机、地层环境、推进参数和施工曲线之间的细粒度关系，补充 Cesium 主场景的微观视角。</p>
+          </article>
+          <article class="feature-card">
+            <div class="image-frame" data-placeholder="时序图表">
+              <img src="./assets/time-series-panel.png" alt="盾构响应分析时序图" />
+            </div>
+            <h3>时序播放器与 ECharts 图表</h3>
+            <p>支持播放、暂停、倍速、进度拖拽和图表缩放，用于回放盾构推进过程和参数变化。</p>
+          </article>
+          <article class="feature-card">
+            <div class="image-frame" data-placeholder="地层钻孔建模">
+              <img src="./assets/geology-excavation.png" alt="地层钻孔与开挖工具" />
+            </div>
+            <h3>地层钻孔与插值建模</h3>
+            <p>使用 Delaunator、Kriging 等方法辅助地层界面构建，将钻孔和地层数据转化为空间对象。</p>
+          </article>
+          <article class="feature-card">
+            <div class="image-frame" data-placeholder="环片监测">
+              <img src="./assets/tunnel-ring-monitor.png" alt="隧道环片监测与结构状态" />
+            </div>
+            <h3>环片运维与传感器监测</h3>
+            <p>展示环片区段、传感器点位和关键变形指标，支撑结构安全状态解释和运维视图扩展。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell backend-section" id="backend">
+        <div class="section-heading">
+          <p class="eyebrow">Backend & Data</p>
+          <h2>后端接口、数据处理与流式推送</h2>
+          <p>
+            后端负责把工程原始数据转成前端可直接消费的结构：空间对象、时序快照、监测曲线、环片状态和 AI 分析事件。
+          </p>
+        </div>
+        <div class="code-panel">
+          <div class="code-list">
+            <article>
+              <strong>REST API</strong>
+              <span>FastAPI + SQLAlchemy 封装 metro、tbm、rings、monitor、sensor 等业务接口。</span>
+            </article>
+            <article>
+              <strong>Timeline 聚合</strong>
+              <span>将盾构时序数据聚合为 meta、timeSeries、snapshot 等前端播放结构。</span>
+            </article>
+            <article>
+              <strong>SSE 流式事件</strong>
+              <span>通过 StreamingResponse 推送 status、thresholds、record、diagnosis、summary、done 等事件。</span>
+            </article>
+            <article>
+              <strong>多源数据脚本</strong>
+              <span>处理 CSV、GeoJSON、GLB、传感器预处理数据，完成导入、清洗和字段映射。</span>
+            </article>
+          </div>
+          <pre><code>GET /api/ring/{ring_no}/stream?demo=true
+
+流式事件：
+status -> thresholds -> ground -> record*
+       -> diagnosis? -> summary -> done
+
+前端处理：
+EventSource 接收 SSE 数据流
+实时更新图表、状态卡片与 AI 分析侧栏</code></pre>
+        </div>
+      </section>
+
+      <section class="section-shell ai-section" id="ai-agent">
+        <div class="section-heading">
+          <p class="eyebrow">AI Application</p>
+          <h2>AI 辅助监测分析与 Agent 工具调用</h2>
+          <p>
+            AI 模块不是让大模型直接黑箱判断安全状态，而是把大模型放在“阈值咨询、证据组织、异常解释和报告生成”的位置，
+            本地结构计算和阈值判断仍由代码流程完成。
+          </p>
+        </div>
+        <div class="agent-flow">
+          <article>
+            <span>Step 1</span>
+            <h3>LLM 阈值咨询</h3>
+            <p>输入管片规格、地层参数、规范约束和推进背景，让大模型给出监控阈值与依据。</p>
+          </article>
+          <article>
+            <span>Step 2</span>
+            <h3>本地结构计算</h3>
+            <p>使用 Muir Wood、推力偏心和截面利用率计算，对每条记录进行绿/黄/红分类。</p>
+          </article>
+          <article>
+            <span>Step 3</span>
+            <h3>异常窗口触发</h3>
+            <p>连续红色窗口触发分析流程，避免每条记录都调用大模型造成成本和噪声。</p>
+          </article>
+          <article>
+            <span>Step 4</span>
+            <h3>Agent 工具调用</h3>
+            <p>实现趋势查询、推力分组查询、区间统计、地层敏感性分析等 Function Calling 工具。</p>
+          </article>
+          <article>
+            <span>Step 5</span>
+            <h3>报告生成</h3>
+            <p>输出风险等级、量化依据、主要风险点和操作建议，并通过前端侧栏展示。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell coding-section" id="coding">
+        <div class="section-heading">
+          <p class="eyebrow">AI Coding</p>
+          <h2>Claude Code / Codex 辅助工程开发实践</h2>
+          <p>
+            该项目也作为 AI Coding 实践样本，用于验证在复杂前后端项目中如何组织上下文、拆分任务、审查代码并完成验收。
+          </p>
+        </div>
+        <div class="coding-grid">
+          <article class="coding-card">
+            <strong>上下文组织</strong>
+            <p>把项目结构、业务术语、字段含义、接口契约和数据约束提供给 AI，降低跨模块开发偏差。</p>
+          </article>
+          <article class="coding-card">
+            <strong>跨文件修改</strong>
+            <p>在组件、composable、API、后端服务和数据字段联动修改时，要求 AI 先说明影响范围。</p>
+          </article>
+          <article class="coding-card">
+            <strong>人工审查与验收</strong>
+            <p>所有 AI 输出都经过字段校验、接口联调、页面运行检查和功能验收，避免只停留在“代码生成”。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="video-section section-shell" id="video">
+        <div class="video-card">
+          <div>
+            <p class="eyebrow">Demo Video</p>
+            <h2>脱敏演示视频</h2>
+            <p>视频展示系统主界面、三维场景、时序回放、掘进模拟、环片监测和 AI 分析侧栏。演示内容已脱敏。</p>
+          </div>
+          <a class="primary-button video-link" href="https://fcngtbi6mzz1.feishu.cn/minutes/obcngq348lb3w1v1lawxwta3?from=from_copylink" target="_blank" rel="noopener noreferrer">观看脱敏演示视频</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>丁旭</strong>
+        <span>浙江大学工程师学院 · 土木水利硕士在读</span>
+      </div>
+      <div class="footer-links">
+        <a href="tel:15850261266">15850261266</a>
+        <a href="mailto:ding.xu@zju.edu.cn">ding.xu@zju.edu.cn</a>
+        <span>杭州</span>
+      </div>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>
